@@ -1,5 +1,6 @@
 package io.github.msteblin.Marketplace.entity.seller;
 
+import io.github.msteblin.Marketplace.config.CacheConfig;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.seller.dto.SellerCreationDTO;
@@ -13,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -61,11 +64,15 @@ public class SellerService {
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "delete"})
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "delete"})
     @Transactional
+    @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, key = "#sellerId")
     public void deleteSeller(UUID id) {
         log.info("Deleting seller, id={}", id);
         sellerRepository.deleteById(id);
     }
 
+    @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "getGoods"})
+    @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "getGoods"})
+    @Cacheable(cacheNames = CacheConfig.SELLER_GOODS_CACHE, key = "#sellerId")
     public List<Product> getGoods(UUID sellerId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));
@@ -75,6 +82,8 @@ public class SellerService {
         return goods;
     }
 
+    @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "getGood"})
+    @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "getGood"})
     public Product getGood(UUID sellerId, UUID goodId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));
@@ -83,4 +92,10 @@ public class SellerService {
         log.info("Returning good of seller, good id={}, seller id={}", good.id(), seller.getId());
         return good;
     }
+
+    @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, key = "#sellerId")
+    public void evictSellerGoodsCache(UUID sellerId) {}
+
+    @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, allEntries = true)
+    public void evictAllSellerGoodsCache() {}
 }

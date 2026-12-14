@@ -1,5 +1,6 @@
 package io.github.msteblin.Marketplace.entity.cartGood;
 
+import io.github.msteblin.Marketplace.config.CacheConfig;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodCreationDTO;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodDTO;
 import io.github.msteblin.Marketplace.entity.customer.CustomerRepository;
@@ -12,6 +13,8 @@ import io.micrometer.core.annotation.Timed;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -129,23 +132,5 @@ public class CartGoodService {
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "cart_good", "operation", "delete"})
     public void deleteCartGood(CartGoodId id) {
         _deleteCartGood(id);
-    }
-
-    // TODO: implement
-    private void _processCartGood(CartGoodId id) {
-        // TODO: submit an order
-        // deleteCartGood(id);
-    }
-
-    @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "cart_good", "operation", "process"})
-    @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "cart_good", "operation", "process"})
-    public void processCartGood(UUID customerId, UUID msGoodId) {
-        _processCartGood(new CartGoodId(customerId, msGoodId));
-    }
-
-    @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "cart_good", "operation", "process"})
-    @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "cart_good", "operation", "process"})
-    public void processCartGood(CartGoodId id) {
-        _processCartGood(id);
     }
 }

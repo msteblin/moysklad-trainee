@@ -64,14 +64,4 @@ public class CartGoodController {
     ) {
         cartGoodService.deleteCartGood(customerId, goodId);
     }
-
-    @PostMapping("/{goodId}")
-    @ResponseStatus(HttpStatus.NOT_IMPLEMENTED)
-    // @ResponseStatus(HttpStatus.CREATED)
-    public void processCartGood(
-            @PathVariable("customerId") UUID customerId,
-            @PathVariable("goodId") UUID goodId
-    ) {
-        cartGoodService.processCartGood(customerId, goodId);
-    }
 }
