@@ -22,7 +22,8 @@ import javax.sql.DataSource;
         basePackages = {
                 "io.github.msteblin.Marketplace.entity.account",
                 "io.github.msteblin.Marketplace.entity.customer",
-                "io.github.msteblin.Marketplace.entity.seller"
+                "io.github.msteblin.Marketplace.entity.seller",
+                "io.github.msteblin.Marketplace.entity.review"
         },
         entityManagerFactoryRef = "masterEntityManagerFactory",
         transactionManagerRef = "masterTransactionManager"
@@ -63,7 +64,8 @@ public class MasterConfig {
                 "master",
                 "io.github.msteblin.Marketplace.entity.account",
                 "io.github.msteblin.Marketplace.entity.customer",
-                "io.github.msteblin.Marketplace.entity.seller"
+                "io.github.msteblin.Marketplace.entity.seller",
+                "io.github.msteblin.Marketplace.entity.review"
         );
     }
 
