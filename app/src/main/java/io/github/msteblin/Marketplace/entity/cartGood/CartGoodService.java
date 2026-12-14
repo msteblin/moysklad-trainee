@@ -107,7 +107,7 @@ public class CartGoodService {
                 () -> cartGoodRepository.findAllByCustomerId(customerId)
         );
         log.debug("Cart goods: {}", cartGoods);
-        log.info("Returning {} cart goods", cartGoods.size());
+        log.info("Returning {} cart good(s)", cartGoods.size());
         return cartGoods.stream().map(CartGoodDTO::fromCartGood).toList();
     }
 

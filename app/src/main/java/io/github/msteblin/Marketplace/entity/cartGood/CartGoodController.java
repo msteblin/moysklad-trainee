@@ -3,6 +3,7 @@ package io.github.msteblin.Marketplace.entity.cartGood;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodCreationDTO;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodDTO;
 import io.github.msteblin.Marketplace.idempotency.CartGoodIdempotencyService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +25,7 @@ public class CartGoodController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CartGoodDTO createCartGood(
-            @RequestBody CartGoodCreationDTO cartGood,
+            @Valid @RequestBody CartGoodCreationDTO cartGood,
             @PathVariable("customerId") UUID customerId,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey
     ) {

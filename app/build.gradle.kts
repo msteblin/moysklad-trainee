@@ -16,6 +16,7 @@ dependencies {
     implementation("org.flywaydb:flyway-database-postgresql")
     implementation("org.bouncycastle:bcprov-jdk18on:1.86")
     implementation("org.springframework.security:spring-security-crypto")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
 
     implementation(platform("io.micrometer:micrometer-bom:1.17.2"))
     implementation("org.springframework.boot:spring-boot-starter-actuator")

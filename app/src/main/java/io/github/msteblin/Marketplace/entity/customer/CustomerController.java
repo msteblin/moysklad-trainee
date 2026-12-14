@@ -2,6 +2,7 @@ package io.github.msteblin.Marketplace.entity.customer;
 
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerCreationDTO;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerDTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,9 @@ public class CustomerController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CustomerDTO createSeller(@RequestBody CustomerCreationDTO customer) {
+    public CustomerDTO createSeller(
+            @Valid @RequestBody CustomerCreationDTO customer
+    ) {
         return customerService.createCustomer(customer);
     }
 

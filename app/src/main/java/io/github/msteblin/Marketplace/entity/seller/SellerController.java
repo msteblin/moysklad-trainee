@@ -3,6 +3,7 @@ package io.github.msteblin.Marketplace.entity.seller;
 import io.github.msteblin.Marketplace.entity.seller.dto.SellerCreationDTO;
 import io.github.msteblin.Marketplace.entity.seller.dto.SellerDTO;
 import io.github.msteblin.MoySkladAPI.types.Product;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,9 @@ public class SellerController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public SellerDTO createSeller(@RequestBody SellerCreationDTO seller) {
+    public SellerDTO createSeller(
+            @Valid @RequestBody SellerCreationDTO seller
+    ) {
         return sellerService.createSeller(seller);
     }
 

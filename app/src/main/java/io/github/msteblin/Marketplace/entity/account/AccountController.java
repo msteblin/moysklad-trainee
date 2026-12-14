@@ -2,6 +2,7 @@ package io.github.msteblin.Marketplace.entity.account;
 
 import io.github.msteblin.Marketplace.entity.account.dto.AccountCreationDTO;
 import io.github.msteblin.Marketplace.entity.account.dto.AccountDTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,9 @@ public class AccountController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AccountDTO createAccount(@RequestBody AccountCreationDTO account) {
+    public AccountDTO createAccount(
+            @Valid @RequestBody AccountCreationDTO account
+    ) {
         return accountService.createAccount(account);
     }
 
