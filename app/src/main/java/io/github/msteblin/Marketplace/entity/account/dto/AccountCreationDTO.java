@@ -1,6 +1,7 @@
 package io.github.msteblin.Marketplace.entity.account.dto;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 // DTO для создания аккаунта
 public record AccountCreationDTO(

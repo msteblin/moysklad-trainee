@@ -1,36 +1,43 @@
 package io.github.msteblin.Marketplace.entity.customer;
 
+import io.github.msteblin.Marketplace.entity.PageResponse;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerCreationDTO;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerDTO;
+import io.github.msteblin.Marketplace.exception.BadRequestException;
 import io.github.msteblin.Marketplace.exception.NotFoundException;
 import io.micrometer.core.annotation.Counted;
 import io.micrometer.core.annotation.Timed;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Set;
 import java.util.UUID;
+
+import static io.github.msteblin.Marketplace.entity.PageResponse.MAX_PAGE_SIZE;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class CustomerService {
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("name", "id");
     @Autowired
     private final CustomerRepository customerRepository;
 
     @Autowired
     private final AccountRepository accountRepository;
 
-    // TODO: create an account automatically
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "create"})
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "create"})
     @Transactional
     public CustomerDTO createCustomer(CustomerCreationDTO customerCreationDTO) {
-        // TODO: call AccountService.getAccount instead?
         Account account = accountRepository.findById(customerCreationDTO.accountId())
                 .orElseThrow(() -> new NotFoundException("account id=" + customerCreationDTO.accountId()));
         Customer customer = new Customer(account, customerCreationDTO.name());
@@ -44,7 +51,6 @@ public class CustomerService {
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "get"})
     @Transactional(readOnly = true)
     public CustomerDTO getCustomer(UUID id) {
-        // TODO: commonize
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("customer id=" + id));
         log.debug("Seller: {}", customer);
@@ -58,5 +64,25 @@ public class CustomerService {
     public void deleteCustomer(UUID id) {
         log.info("Deleting customer, id={}", id);
         customerRepository.deleteById(id);
+    }
+
+    @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "getPageable"})
+    @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "getPageable"})
+    @Transactional(readOnly = true)
+    public PageResponse<CustomerDTO> getCustomers(Pageable pageable) {
+        if (pageable.getPageNumber() < 0) {
+            throw new BadRequestException("Page must be >= 0");
+        }
+        if (pageable.getPageSize() < 1 || pageable.getPageSize() > MAX_PAGE_SIZE) {
+            throw new BadRequestException("Size must be between 1 and " + MAX_PAGE_SIZE);
+        }
+
+        for (Sort.Order order : pageable.getSort()) {
+            if (!ALLOWED_SORT_FIELDS.contains(order.getProperty())) {
+                throw new BadRequestException("Invalid sort field. Allowed fields: " + ALLOWED_SORT_FIELDS);
+            }
+        }
+        Page<CustomerDTO> page = customerRepository.findAll(pageable).map(CustomerDTO::fromCustomer);
+        return PageResponse.from(page);
     }
 }

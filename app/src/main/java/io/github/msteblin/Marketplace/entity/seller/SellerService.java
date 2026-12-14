@@ -37,7 +37,6 @@ public class SellerService {
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "create"})
     @Transactional
     public SellerDTO createSeller(SellerCreationDTO sellerCreationDTO) {
-        // TODO: call AccountService.getAccount instead?
         Account account = accountRepository.findById(sellerCreationDTO.accountId())
                 .orElseThrow(() -> new NotFoundException("account id=" + sellerCreationDTO.accountId()));
         // TODO: add token encryption
@@ -52,7 +51,6 @@ public class SellerService {
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "get"})
     @Transactional(readOnly = true)
     public SellerDTO getSeller(UUID id) {
-        // TODO: commonize
         Seller seller = sellerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("seller id=" + id));
         log.debug("Seller: {}", seller);
@@ -68,7 +66,6 @@ public class SellerService {
         sellerRepository.deleteById(id);
     }
 
-    // TODO: refactor goods -> products
     public List<Product> getGoods(UUID sellerId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));

@@ -1,9 +1,13 @@
 package io.github.msteblin.Marketplace.entity.customer;
 
+import io.github.msteblin.Marketplace.entity.PageResponse;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerCreationDTO;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerDTO;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,5 +36,13 @@ public class CustomerController {
     @DeleteMapping("/{id}")
     public void deleteCustomer(@PathVariable("id") UUID id) {
         customerService.deleteCustomer(id);
+    }
+
+    @GetMapping
+    public PageResponse<CustomerDTO> getCustomers(
+            @PageableDefault(size = 20, sort = "name", direction = Sort.Direction.ASC)
+            Pageable pageable
+    ) {
+        return customerService.getCustomers(pageable);
     }
 }
