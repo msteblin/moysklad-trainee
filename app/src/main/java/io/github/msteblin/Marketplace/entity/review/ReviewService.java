@@ -4,6 +4,7 @@ import io.github.msteblin.Marketplace.entity.customer.Customer;
 import io.github.msteblin.Marketplace.entity.customer.CustomerRepository;
 import io.github.msteblin.Marketplace.entity.review.dto.ReviewCreationDTO;
 import io.github.msteblin.Marketplace.entity.review.dto.ReviewDTO;
+import io.github.msteblin.Marketplace.entity.review.dto.SellerRatingDTO;
 import io.github.msteblin.Marketplace.entity.seller.Seller;
 import io.github.msteblin.Marketplace.entity.seller.SellerRepository;
 import io.github.msteblin.Marketplace.exception.NotFoundException;
@@ -13,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.UUID;
 
@@ -61,6 +64,21 @@ public class ReviewService {
         return reviewRepository.findAllBySellerId(sellerId).stream()
                 .map(ReviewDTO::fromReview)
                 .toList();
+    }
+
+    @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "review", "operation", "getSellerRating"})
+    @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "review", "operation", "getSellerRating"})
+    @Transactional(readOnly = true)
+    public SellerRatingDTO getSellerRating(UUID sellerId) {
+        if (!sellerRepository.existsById(sellerId)) {
+            throw new NotFoundException("Seller not found: " + sellerId);
+        }
+        SellerRatingProjection stats = reviewRepository.getSellerRatingStats(sellerId);
+        BigDecimal averageRating = stats.getAverageRating() == null
+                ? null
+                : BigDecimal.valueOf(stats.getAverageRating())
+                .setScale(2, RoundingMode.HALF_UP);
+        return new SellerRatingDTO(sellerId, averageRating, stats.getReviewsCount());
     }
 
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "review", "operation", "delete"})

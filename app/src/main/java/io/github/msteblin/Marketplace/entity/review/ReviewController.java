@@ -2,6 +2,7 @@ package io.github.msteblin.Marketplace.entity.review;
 
 import io.github.msteblin.Marketplace.entity.review.dto.ReviewCreationDTO;
 import io.github.msteblin.Marketplace.entity.review.dto.ReviewDTO;
+import io.github.msteblin.Marketplace.entity.review.dto.SellerRatingDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -29,6 +30,11 @@ public class ReviewController {
     @GetMapping("/sellers/{sellerId}/reviews")
     public List<ReviewDTO> getSellerReviews(@PathVariable UUID sellerId) {
         return reviewService.getSellerReviews(sellerId);
+    }
+
+    @GetMapping("/sellers/{sellerId}/rating")
+    public SellerRatingDTO getSellerRating(@PathVariable UUID sellerId) {
+        return reviewService.getSellerRating(sellerId);
     }
 
     @DeleteMapping("/reviews/{id}")
