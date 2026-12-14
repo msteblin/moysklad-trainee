@@ -5,6 +5,7 @@ import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerCreationDTO;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerDTO;
+import io.github.msteblin.Marketplace.entity.customer.dto.CustomerUpdateDTO;
 import io.github.msteblin.Marketplace.exception.BadRequestException;
 import io.github.msteblin.Marketplace.exception.NotFoundException;
 import io.micrometer.core.annotation.Counted;
@@ -42,9 +43,19 @@ public class CustomerService {
                 .orElseThrow(() -> new NotFoundException("account id=" + customerCreationDTO.accountId()));
         Customer customer = new Customer(account, customerCreationDTO.name());
         Customer savedCustomer = customerRepository.save(customer);
-        log.debug("Seller: {}, saved seller: {}", customer, savedCustomer);
-        log.info("Created seller, id={}", savedCustomer.getId());
+        log.debug("Customer: {}, saved customer: {}", customer, savedCustomer);
+        log.info("Created customer, id={}", savedCustomer.getId());
         return CustomerDTO.fromCustomer(savedCustomer);
+    }
+
+    @Transactional
+    public CustomerDTO updateCustomer(UUID id, CustomerUpdateDTO dto) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("customer id=" + id));
+        customer.setName(dto.name().trim());
+        log.debug("Updated customer: {}", customer);
+        log.info("Updated customer, id={}", customer.getId());
+        return CustomerDTO.fromCustomer(customer);
     }
 
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "get"})
@@ -53,7 +64,7 @@ public class CustomerService {
     public CustomerDTO getCustomer(UUID id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("customer id=" + id));
-        log.debug("Seller: {}", customer);
+        log.debug("Customer: {}", customer);
         log.info("Returning customer, id={}", customer.getId());
         return CustomerDTO.fromCustomer(customer);
     }

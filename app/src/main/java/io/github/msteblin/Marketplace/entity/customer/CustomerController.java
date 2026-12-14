@@ -3,6 +3,7 @@ package io.github.msteblin.Marketplace.entity.customer;
 import io.github.msteblin.Marketplace.entity.PageResponse;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerCreationDTO;
 import io.github.msteblin.Marketplace.entity.customer.dto.CustomerDTO;
+import io.github.msteblin.Marketplace.entity.customer.dto.CustomerUpdateDTO;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +27,14 @@ public class CustomerController {
             @Valid @RequestBody CustomerCreationDTO customer
     ) {
         return customerService.createCustomer(customer);
+    }
+
+    @PatchMapping("/{id}")
+    public CustomerDTO updateCustomer(
+            @PathVariable UUID id,
+            @Valid @RequestBody CustomerUpdateDTO dto
+    ) {
+        return customerService.updateCustomer(id, dto);
     }
 
     @GetMapping("/{id}")
