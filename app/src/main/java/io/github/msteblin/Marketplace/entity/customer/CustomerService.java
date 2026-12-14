@@ -69,7 +69,7 @@ public class CustomerService {
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "getPageable"})
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "customer", "operation", "getPageable"})
     @Transactional(readOnly = true)
-    public PageResponse<CustomerDTO> getCustomers(Pageable pageable) {
+    public PageResponse<CustomerDTO> getCustomers(String name, Pageable pageable) {
         if (pageable.getPageNumber() < 0) {
             throw new BadRequestException("Page must be >= 0");
         }
@@ -82,7 +82,9 @@ public class CustomerService {
                 throw new BadRequestException("Invalid sort field. Allowed fields: " + ALLOWED_SORT_FIELDS);
             }
         }
-        Page<CustomerDTO> page = customerRepository.findAll(pageable).map(CustomerDTO::fromCustomer);
-        return PageResponse.from(page);
+        Page<Customer> page = (name != null && !name.isBlank())
+                ? customerRepository.findByNameContainingIgnoreCase(name.trim(), pageable)
+                : customerRepository.findAll(pageable);
+        return PageResponse.from(page.map(CustomerDTO::fromCustomer));
     }
 }

@@ -40,9 +40,9 @@ public class CustomerController {
 
     @GetMapping
     public PageResponse<CustomerDTO> getCustomers(
-            @PageableDefault(size = 20, sort = "name", direction = Sort.Direction.ASC)
-            Pageable pageable
+            @RequestParam(required = false) String name,
+            @PageableDefault(size = 20, sort = "name", direction = Sort.Direction.ASC) Pageable pageable
     ) {
-        return customerService.getCustomers(pageable);
+        return customerService.getCustomers(name, pageable);
     }
 }
