@@ -1,6 +1,5 @@
 package io.github.msteblin.Marketplace.entity.cartGood;
 
-import io.github.msteblin.Marketplace.config.CacheConfig;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodCreationDTO;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodDTO;
 import io.github.msteblin.Marketplace.entity.customer.CustomerRepository;
@@ -13,8 +12,6 @@ import io.micrometer.core.annotation.Timed;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
