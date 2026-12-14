@@ -171,4 +171,45 @@ public class ReviewIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(delete("/reviews/{id}", saved.getId()))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void returnsZeroCountAndNullAverageWhenSellerHasNoReviews() throws Exception {
+        mockMvc.perform(get("/sellers/{sellerId}/rating", seller.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sellerId").value(seller.getId().toString()))
+                .andExpect(jsonPath("$.averageRating").value(nullValue()))
+                .andExpect(jsonPath("$.reviewsCount").value(0));
+    }
+
+    @Test
+    void returnsExactRatingForSingleReview() throws Exception {
+        reviewRepository.save(new Review(seller, customer, goodId, (short) 4, "Хорошо"));
+        mockMvc.perform(get("/sellers/{sellerId}/rating", seller.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sellerId").value(seller.getId().toString()))
+                .andExpect(jsonPath("$.averageRating").value(4.0))
+                .andExpect(jsonPath("$.reviewsCount").value(1));
+    }
+
+    @Test
+    void returnsRoundedAverageForMultipleReviewsIgnoringOtherSellers() throws Exception {
+        Account otherSellerAccount = accountRepository.save(new Account("seller2-" + UUID.randomUUID(), "hash"));
+        Seller otherSeller = sellerRepository.save(new Seller(otherSellerAccount, "token2-" + UUID.randomUUID()));
+        reviewRepository.save(new Review(seller, customer, goodId, (short) 5, "Отлично"));
+        reviewRepository.save(new Review(seller, customer, UUID.randomUUID(), (short) 5, "Супер"));
+        reviewRepository.save(new Review(seller, customer, UUID.randomUUID(), (short) 4, "Норм"));
+        reviewRepository.save(new Review(otherSeller, customer, goodId, (short) 1, "Чужой"));
+        mockMvc.perform(get("/sellers/{sellerId}/rating", seller.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sellerId").value(seller.getId().toString()))
+                .andExpect(jsonPath("$.averageRating").value(4.67))
+                .andExpect(jsonPath("$.reviewsCount").value(3));
+    }
+
+    @Test
+    void returnsNotFoundForNonExistentSellerRating() throws Exception {
+        mockMvc.perform(get("/sellers/{sellerId}/rating", UUID.randomUUID()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+    }
 }
