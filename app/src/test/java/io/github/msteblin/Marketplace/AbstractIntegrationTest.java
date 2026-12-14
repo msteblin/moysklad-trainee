@@ -1,4 +1,4 @@
-package io.github.msteblin.Marketplace.account;
+package io.github.msteblin.Marketplace;
 
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -13,7 +13,7 @@ public class AbstractIntegrationTest {
     protected static final PostgreSQLContainer<?> SHARD1_DB =
             new PostgreSQLContainer<>("postgres:18-alpine");
 
-    static final int REDIS_PORT = 6379;
+    public static final int REDIS_PORT = 6379;
     protected static final GenericContainer<?> REDIS =
             new GenericContainer<>("redis:7-alpine").withExposedPorts(REDIS_PORT);
 

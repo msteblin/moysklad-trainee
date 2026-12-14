@@ -1,12 +1,12 @@
-package io.github.msteblin.Marketplace.account;
+package io.github.msteblin.Marketplace.seller;
 
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
-import io.github.msteblin.Marketplace.exception.NotFoundException;
 import io.github.msteblin.Marketplace.entity.seller.Seller;
 import io.github.msteblin.Marketplace.entity.seller.SellerRepository;
 import io.github.msteblin.Marketplace.entity.seller.SellerService;
 import io.github.msteblin.Marketplace.entity.seller.dto.SellerCreationDTO;
+import io.github.msteblin.Marketplace.exception.NotFoundException;
 import io.micrometer.core.aop.CountedAspect;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.search.Search;

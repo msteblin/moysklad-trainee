@@ -1,5 +1,6 @@
-package io.github.msteblin.Marketplace.account;
+package io.github.msteblin.Marketplace.customer;
 
+import io.github.msteblin.Marketplace.AbstractIntegrationTest;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.customer.Customer;

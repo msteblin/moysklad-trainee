@@ -1,4 +1,4 @@
-package io.github.msteblin.Marketplace.account;
+package io.github.msteblin.Marketplace.seller;
 
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;

@@ -1,5 +1,6 @@
-package io.github.msteblin.Marketplace.account;
+package io.github.msteblin.Marketplace.cartGood;
 
+import io.github.msteblin.Marketplace.AbstractIntegrationTest;
 import io.github.msteblin.Marketplace.App;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
@@ -9,9 +10,9 @@ import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodCreationDTO;
 import io.github.msteblin.Marketplace.entity.cartGood.dto.CartGoodDTO;
 import io.github.msteblin.Marketplace.entity.customer.Customer;
 import io.github.msteblin.Marketplace.entity.customer.CustomerRepository;
-import io.github.msteblin.Marketplace.idempotency.CartGoodIdempotencyService;
 import io.github.msteblin.Marketplace.entity.seller.Seller;
 import io.github.msteblin.Marketplace.entity.seller.SellerRepository;
+import io.github.msteblin.Marketplace.idempotency.CartGoodIdempotencyService;
 import io.github.msteblin.Marketplace.sharding.ShardContext;
 import io.github.msteblin.Marketplace.sharding.ShardResolver;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,14 +20,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import tools.jackson.databind.ObjectMapper;
 
@@ -34,10 +31,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.*;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @AutoConfigureMockMvc
