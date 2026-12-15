@@ -27,11 +27,11 @@ $ docker compose build
 >
 > MS_TOKEN_ENCRYPTION_KEY=EdSBqYIvXIhJgtg6NCjdnVC5f+4riZxhw1IQf/dDPNQ=
 > ```
-
-`MS_TOKEN_ENCRYPTION_KEY` можно сгенерировать следующей командой:
-```shell
-$ openssl rand -base64 32
-```
+>
+> `MS_TOKEN_ENCRYPTION_KEY` можно сгенерировать следующей командой:
+> ```shell
+> $ openssl rand -base64 32
+> ```
 
 ```shell
 $ docker compose up
