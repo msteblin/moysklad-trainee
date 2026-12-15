@@ -1,6 +1,7 @@
 package io.github.msteblin.Marketplace.entity.seller;
 
 import io.github.msteblin.Marketplace.config.CacheConfig;
+import io.github.msteblin.Marketplace.crypto.TokenCryptoService;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.seller.dto.SellerCreationDTO;
@@ -36,14 +37,17 @@ public class SellerService {
     @SuppressWarnings("unused")
     private ObjectProvider<APIClient> apiProvider;
 
+    @Autowired
+    private TokenCryptoService tokenCryptoService;
+
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "create"})
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "create"})
     @Transactional
     public SellerDTO createSeller(SellerCreationDTO sellerCreationDTO) {
         Account account = accountRepository.findById(sellerCreationDTO.accountId())
                 .orElseThrow(() -> new NotFoundException("account id=" + sellerCreationDTO.accountId()));
-        // TODO: add token encryption
-        Seller seller = new Seller(account, sellerCreationDTO.msToken());
+        String encryptedToken = tokenCryptoService.encrypt(sellerCreationDTO.msToken());
+        Seller seller = new Seller(account, encryptedToken);
         Seller savedSeller = sellerRepository.save(seller);
         log.debug("Seller: {}, saved seller: {}", seller, savedSeller);
         log.info("Created seller, id={}", savedSeller.getId());
@@ -76,7 +80,8 @@ public class SellerService {
     public List<Product> getGoods(UUID sellerId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));
-        List<Product> goods = apiProvider.getObject(seller.getMsToken()).products().getAll();
+        String msToken = tokenCryptoService.decrypt(seller.getMsToken());
+        List<Product> goods = apiProvider.getObject(msToken).products().getAll();
         log.debug("Seller: {}, goods: {}", seller, goods);
         log.info("Returning {} good(s) of seller, id={}", goods.size(), seller.getId());
         return goods;
@@ -87,7 +92,8 @@ public class SellerService {
     public Product getGood(UUID sellerId, UUID goodId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));
-        Product good = apiProvider.getObject(seller.getMsToken()).products().get(goodId);
+        String msToken = tokenCryptoService.decrypt(seller.getMsToken());
+        Product good = apiProvider.getObject(msToken).products().get(goodId);
         log.debug("Seller: {}, good: {}", seller, good);
         log.info("Returning good of seller, good id={}, seller id={}", good.id(), seller.getId());
         return good;
