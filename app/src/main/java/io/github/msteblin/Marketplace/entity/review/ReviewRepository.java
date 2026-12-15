@@ -13,9 +13,9 @@ public interface ReviewRepository extends JpaRepository<Review, UUID> {
     List<Review> findAllBySellerId(UUID sellerId);
 
     @Query("""
-        SELECT AVG(r.rating) AS averageRating, COUNT(r) AS reviewsCount
-        FROM Review r
-        WHERE r.seller.id = :sellerId
-        """)
+            SELECT AVG(r.rating) AS averageRating, COUNT(r) AS reviewsCount
+            FROM Review r
+            WHERE r.seller.id = :sellerId
+            """)
     SellerRatingProjection getSellerRatingStats(@Param("sellerId") UUID sellerId);
 }

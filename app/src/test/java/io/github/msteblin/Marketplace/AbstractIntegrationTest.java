@@ -6,14 +6,13 @@ import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.PostgreSQLContainer;
 
 public class AbstractIntegrationTest {
+    public static final int REDIS_PORT = 6379;
     protected static final PostgreSQLContainer<?> MASTER_DB =
             new PostgreSQLContainer<>("postgres:18-alpine");
     protected static final PostgreSQLContainer<?> SHARD0_DB =
             new PostgreSQLContainer<>("postgres:18-alpine");
     protected static final PostgreSQLContainer<?> SHARD1_DB =
             new PostgreSQLContainer<>("postgres:18-alpine");
-
-    public static final int REDIS_PORT = 6379;
     protected static final GenericContainer<?> REDIS =
             new GenericContainer<>("redis:7-alpine").withExposedPorts(REDIS_PORT);
 

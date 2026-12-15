@@ -37,7 +37,8 @@ public class CartGoodController {
                     cartGood,
                     () -> cartGoodService.createCartGood(cartGood, customerId, cartGood.msGoodId())
             );
-        } catch (NoSuchAlgorithmException _) {} // shouldn't happen
+        } catch (NoSuchAlgorithmException _) {
+        } // shouldn't happen
         assert response != null;
         return response;
     }

@@ -190,7 +190,9 @@ public class CartGoodIdempotencyIntegrationTest extends AbstractIntegrationTest 
                     customerId,
                     key,
                     request,
-                    () -> { throw new AssertionError("DB should not be called on cache hit"); }
+                    () -> {
+                        throw new AssertionError("DB should not be called on cache hit");
+                    }
             );
             assertThat(cached.quantity()).isEqualTo(3);
             assertThat(cached.msGoodId()).isEqualTo(goodId);

@@ -26,12 +26,11 @@ public class CartGoodIdempotencyService {
     private static final String OPERATION = "add-good-to-cart";
     private static final Duration PROCESSING_TTL = Duration.ofSeconds(30);
     private static final Duration COMPLETED_TTL = Duration.ofHours(24);
-
+    @SuppressWarnings("unused")
+    private final ObjectMapper objectMapper;
     @Autowired
     @SuppressWarnings("unused")
     private RedisTemplate<String, CartGoodIdempotency> redisTemplate;
-    @SuppressWarnings("unused")
-    private final ObjectMapper objectMapper;
 
     public CartGoodDTO execute(
             UUID customerId,

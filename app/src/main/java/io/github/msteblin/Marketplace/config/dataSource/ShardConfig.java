@@ -34,6 +34,7 @@ public class ShardConfig {
     public DataSourceProperties shard0DataSourceProperties() {
         return new DataSourceProperties();
     }
+
     @Bean
     public DataSource shard0DataSource() {
         return shard0DataSourceProperties()
@@ -41,6 +42,7 @@ public class ShardConfig {
                 .type(HikariDataSource.class)
                 .build();
     }
+
     @Bean(initMethod = "migrate")
     public Flyway shard0Flyway(@Qualifier("shard0DataSource") DataSource dataSource) {
         return Flyway.configure()
@@ -55,6 +57,7 @@ public class ShardConfig {
     public DataSourceProperties shard1DataSourceProperties() {
         return new DataSourceProperties();
     }
+
     @Bean
     public DataSource shard1DataSource() {
         return shard1DataSourceProperties()
@@ -62,6 +65,7 @@ public class ShardConfig {
                 .type(HikariDataSource.class)
                 .build();
     }
+
     @Bean(initMethod = "migrate")
     public Flyway shard1Flyway(@Qualifier("shard1DataSource") DataSource dataSource) {
         return Flyway.configure()

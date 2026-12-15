@@ -1,3 +1,4 @@
 package io.github.msteblin.Marketplace.exception;
 
-public record FieldError(String field, String message) {}
+public record FieldError(String field, String message) {
+}

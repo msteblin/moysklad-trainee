@@ -20,4 +20,5 @@ public record ReviewCreationDTO(
         Short rating,
         @Size(max = 2000, message = "body must not exceed 2000 characters")
         String body
-) {}
+) {
+}

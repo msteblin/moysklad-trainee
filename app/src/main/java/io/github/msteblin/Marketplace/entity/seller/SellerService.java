@@ -76,7 +76,7 @@ public class SellerService {
     public List<Product> getGoods(UUID sellerId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));
-        List<Product> goods = apiProvider.getObject(seller.getMsToken()).products.getAll();
+        List<Product> goods = apiProvider.getObject(seller.getMsToken()).products().getAll();
         log.debug("Seller: {}, goods: {}", seller, goods);
         log.info("Returning {} good(s) of seller, id={}", goods.size(), seller.getId());
         return goods;
@@ -87,15 +87,17 @@ public class SellerService {
     public Product getGood(UUID sellerId, UUID goodId) {
         Seller seller = sellerRepository.findById(sellerId)
                 .orElseThrow(() -> new NotFoundException("seller id=" + sellerId));
-        Product good = apiProvider.getObject(seller.getMsToken()).products.get(goodId);
+        Product good = apiProvider.getObject(seller.getMsToken()).products().get(goodId);
         log.debug("Seller: {}, good: {}", seller, good);
         log.info("Returning good of seller, good id={}, seller id={}", good.id(), seller.getId());
         return good;
     }
 
     @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, key = "#sellerId")
-    public void evictSellerGoodsCache(UUID sellerId) {}
+    public void evictSellerGoodsCache(UUID sellerId) {
+    }
 
     @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, allEntries = true)
-    public void evictAllSellerGoodsCache() {}
+    public void evictAllSellerGoodsCache() {
+    }
 }
