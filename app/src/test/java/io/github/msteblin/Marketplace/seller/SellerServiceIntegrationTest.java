@@ -1,6 +1,7 @@
 package io.github.msteblin.Marketplace.seller;
 
 import io.github.msteblin.Marketplace.AbstractIntegrationTest;
+import io.github.msteblin.Marketplace.crypto.TokenCryptoService;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.seller.Seller;
@@ -27,6 +28,8 @@ public class SellerServiceIntegrationTest extends AbstractIntegrationTest {
     AccountRepository accountRepository;
     @Autowired
     SellerService sellerService;
+    @Autowired
+    TokenCryptoService tokenCryptoService;
 
     String token;
 
@@ -51,6 +54,7 @@ public class SellerServiceIntegrationTest extends AbstractIntegrationTest {
         Seller seller = sellers.getFirst();
         assertThat(seller.getId()).isNotNull();
         assertThat(seller.getAccount().getId()).isEqualTo(savedAccount.getId());
-        assertThat(seller.getMsToken()).isEqualTo(token);
+        assertThat(seller.getMsToken()).isNotEqualTo(token);
+        assertThat(tokenCryptoService.decrypt(seller.getMsToken())).isEqualTo(token);
     }
 }

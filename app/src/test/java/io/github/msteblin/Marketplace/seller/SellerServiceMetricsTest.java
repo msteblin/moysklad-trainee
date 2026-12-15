@@ -1,5 +1,6 @@
 package io.github.msteblin.Marketplace.seller;
 
+import io.github.msteblin.Marketplace.crypto.TokenCryptoService;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.seller.Seller;
@@ -23,8 +24,8 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class SellerServiceMetricsTest {
@@ -32,6 +33,8 @@ public class SellerServiceMetricsTest {
     SellerRepository sellerRepository;
     @Mock
     AccountRepository accountRepository;
+    @Mock
+    TokenCryptoService tokenCryptoService;
 
     SellerService sellerService;
     SimpleMeterRegistry meterRegistry;
@@ -41,12 +44,14 @@ public class SellerServiceMetricsTest {
     @BeforeEach
     void setup() {
         meterRegistry = new SimpleMeterRegistry();
-        SellerService target = new SellerService(sellerRepository, accountRepository);
+        SellerService target = new SellerService(sellerRepository, accountRepository, tokenCryptoService);
         AspectJProxyFactory factory = new AspectJProxyFactory(target);
         factory.addAspect(new CountedAspect(meterRegistry));
         sellerService = factory.getProxy();
         token = "token";
         account = mock(Account.class);
+        lenient().when(tokenCryptoService.encrypt(anyString()))
+                .thenAnswer(inv -> "v1:" + inv.getArgument(0));
     }
 
     @Test

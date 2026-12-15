@@ -1,5 +1,6 @@
 package io.github.msteblin.Marketplace.seller;
 
+import io.github.msteblin.Marketplace.crypto.TokenCryptoService;
 import io.github.msteblin.Marketplace.entity.account.Account;
 import io.github.msteblin.Marketplace.entity.account.AccountRepository;
 import io.github.msteblin.Marketplace.entity.seller.Seller;
@@ -26,6 +27,8 @@ public class SellerServiceTest {
     SellerRepository sellerRepository;
     @Mock
     AccountRepository accountRepository;
+    @Mock
+    TokenCryptoService tokenCryptoService;
     @InjectMocks
     SellerService sellerService;
 
@@ -36,6 +39,8 @@ public class SellerServiceTest {
     void setup() {
         token = "token";
         account = mock(Account.class);
+        lenient().when(tokenCryptoService.encrypt(anyString()))
+                .thenAnswer(inv -> "v1:" + inv.getArgument(0));
     }
 
     @Test
@@ -50,6 +55,7 @@ public class SellerServiceTest {
         Seller seller = captor.getValue();
         assertThat(seller).isNotNull();
         assertThat(seller.getAccount().getId()).isEqualTo(account.getId());
-        assertThat(seller.getMsToken()).isEqualTo(token);
+        assertThat(seller.getMsToken()).isNotEqualTo(token);
+        verify(tokenCryptoService).encrypt(token);
     }
 }

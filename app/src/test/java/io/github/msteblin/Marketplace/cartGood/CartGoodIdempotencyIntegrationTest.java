@@ -182,7 +182,8 @@ public class CartGoodIdempotencyIntegrationTest extends AbstractIntegrationTest 
                         "--spring.datasource.shard-0.password=" + SHARD0_DB.getPassword(),
                         "--spring.datasource.shard-1.url=" + SHARD1_DB.getJdbcUrl(),
                         "--spring.datasource.shard-1.username=" + SHARD1_DB.getUsername(),
-                        "--spring.datasource.shard-1.password=" + SHARD1_DB.getPassword()
+                        "--spring.datasource.shard-1.password=" + SHARD1_DB.getPassword(),
+                        "--app.crypto.ms-token-encryption-key=" + TEST_ENCRYPTION_KEY
                 )) {
             CartGoodIdempotencyService newService = secondContext.getBean(CartGoodIdempotencyService.class);
             CartGoodCreationDTO request = new CartGoodCreationDTO(sellerId, goodId, 3);

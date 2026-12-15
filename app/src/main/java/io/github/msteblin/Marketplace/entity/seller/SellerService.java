@@ -38,7 +38,7 @@ public class SellerService {
     private ObjectProvider<APIClient> apiProvider;
 
     @Autowired
-    private TokenCryptoService tokenCryptoService;
+    private final TokenCryptoService tokenCryptoService;
 
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "create"})
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "create"})
