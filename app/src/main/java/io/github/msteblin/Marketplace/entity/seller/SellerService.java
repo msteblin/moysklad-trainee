@@ -68,7 +68,7 @@ public class SellerService {
     @Timed(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "delete"})
     @Counted(value = "moysklad-trainee.operation", extraTags = {"entity", "seller", "operation", "delete"})
     @Transactional
-    @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, key = "#sellerId")
+    @CacheEvict(cacheNames = CacheConfig.SELLER_GOODS_CACHE, key = "#id")
     public void deleteSeller(UUID id) {
         log.info("Deleting seller, id={}", id);
         sellerRepository.deleteById(id);
